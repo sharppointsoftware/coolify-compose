@@ -1,0 +1,14 @@
+services:
+  dashboard:
+    container_name: dashboard
+    image: hummingbot/dashboard:latest
+    ports:
+      - "8501:8501"
+    environment:
+        - AUTH_SYSTEM_ENABLED=${AUTH_SYSTEM_ENABLED}
+        - BACKEND_API_HOST=${BACKEND_API_HOST}
+        - BACKEND_API_PORT=${BACKEND_API_PORT}
+        - BACKEND_API_USERNAME=${BACKEND_API_USERNAME}
+        - BACKEND_API_PASSWORD=${BACKEND_API_PASSWORD}
+    volumes:
+      - .:/home/dashboard
